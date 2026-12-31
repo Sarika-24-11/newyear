@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>For Gnapp</title>
+<meta name="claude:search" content="A cozy New Year keepsake for a friend, with a photo and video montage, a 3D photo ring, a sealed letter and fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@500;800&display=swap" rel="stylesheet"><style>
+:root{--n:#35132e;--y:#ffc43d;--p:#e8336d;--c:#fff1dc}
+*{box-sizing:border-box;margin:0}body{background:linear-gradient(var(--n),#5a1e42);color:var(--c);font:500 18px/1.7 Nunito,sans-serif;overflow-x:hidden;text-align:center;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:60px 18px;perspective:1100px;position:relative}
+h1,h2{font-family:'Dancing Script',cursive;font-weight:700;line-height:1.2}h1{font-size:clamp(68px,19vw,160px);color:var(--y);text-shadow:0 3px 0 #d9822b,0 6px 0 #b4533a,0 9px 0 var(--p),0 22px 34px #0008}h2{font-size:clamp(40px,10vw,74px)}
+button{font:800 17px Nunito,sans-serif;color:var(--n);background:var(--y);border:0;cursor:pointer;padding:16px 34px;border-radius:50px;box-shadow:0 7px 0 #b8702a;transition:all .45s cubic-bezier(.3,1.8,.5,1)}
+button:hover,button:focus-visible{border-radius:14px 40px;transform:rotate(-3deg) scale(1.08);background:var(--p);color:#fff;box-shadow:0 9px 0 #8d1d45}button:active{border-radius:50%;transform:scale(.9) rotate(9deg)}
+.pol{background:var(--c);padding:10px 10px 44px;border-radius:5px;box-shadow:0 30px 50px #0007;transition:transform .2s}.pol img{display:block;width:100%}
+#stage{width:min(88vw,430px);height:min(68vh,600px);position:relative;border:10px solid var(--c);border-radius:200px 200px 18px 18px;overflow:hidden;box-shadow:0 0 70px #ffb24788;background:#200c1d}
+#stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:rotateY(70deg) scale(1.2);transition:opacity .9s,transform 1.2s}#stage>.on{opacity:1;transform:none}#stage>img.on{animation:z 4s linear forwards}@keyframes z{to{scale:1.14}}
+#cap{font:36px 'Dancing Script',cursive;color:var(--y);min-height:1.4em}
+#box{width:100%;height:400px;display:grid;place-items:center;perspective:1000px;touch-action:pan-y}#ring{width:190px;height:280px;position:relative;transform-style:preserve-3d}#ring div{position:absolute;inset:0;backface-visibility:hidden}#ring img{height:220px;object-fit:cover}
+.flip{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}.flip button{width:150px;height:190px;padding:14px;border-radius:24px;font:30px 'Dancing Script',cursive}.flip button.o{transform:rotateY(360deg);background:var(--c);color:var(--p);border-radius:80px 80px 24px 24px}
+#paper{width:min(92vw,620px);background:var(--c) repeating-linear-gradient(transparent 0 33px,#e8336d33 33px 34px);color:var(--n);padding:34px 28px;text-align:left;font:600 25px/34px 'Dancing Script',cursive;white-space:pre-wrap;border-radius:8px;box-shadow:0 40px 70px #0008;display:none;animation:u 1.2s}@keyframes u{from{transform:rotateX(-90deg);opacity:0}}
+.h{position:fixed;pointer-events:none;z-index:9;animation:f 1.4s ease-out forwards}@keyframes f{to{transform:translate(var(--x),-140px) rotate(var(--r)) scale(1.8);opacity:0}}
+.l{z-index:-1;position:fixed;bottom:-60px;width:26px;height:34px;border-radius:12px;background:#ffb84d;box-shadow:0 0 30px 9px #ff9d3c77;opacity:.5;pointer-events:none;animation:r linear infinite}@keyframes r{to{transform:translateY(-120vh) translateX(40px)}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:8}
+@media(prefers-reduced-motion:reduce){.l{display:none}*{animation:none!important}}
+body{height:100vh;height:100dvh;overflow:hidden}
+section{position:fixed;inset:0;min-height:0;overflow-y:auto;justify-content:safe center;gap:20px;padding:30px 18px 110px;opacity:0;visibility:hidden;transform:perspective(1100px) translateX(60%) rotateY(-55deg) scale(.8);transition:.8s cubic-bezier(.3,1,.4,1)}
+section>*{flex-shrink:0}section.past{transform:perspective(1100px) translateX(-60%) rotateY(55deg) scale(.8)}section.now{opacity:1;visibility:visible;transform:none}
+#nav{position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:20px;justify-content:center;z-index:10}
+#stage{height:min(52vh,600px)}.pol.tilt img{max-height:48vh;object-fit:cover}
+textarea{width:min(92vw,620px);height:42vh;border-radius:12px;border:0;padding:18px;background:var(--c);color:var(--n);font:600 24px/1.4 'Dancing Script',cursive}
+.sky{position:fixed;bottom:0;width:54px;height:70px;border-radius:26px 26px 14px 14px;background:linear-gradient(#ffe08a,#ff8a3d);box-shadow:0 0 50px 18px #ff9d3c99;pointer-events:none;z-index:7;animation:r 5s ease-in forwards}
+</style></head><body><canvas id="fx"></canvas><div id="nav"><button id="bk">Back</button><button id="nx">Next</button></div>
+<section><h1>Hey<br>Gnapp!</h1><h2>a little warm place, made for you</h2><button id="go">Open your surprise 🎁</button></section>
+<section id="edit"><h2>Us, in motion</h2><div id="stage"></div><div id="cap"></div><button id="mu">Pause the music</button></section>
+<section><h2>Spin our memories</h2><div id="box"><div id="ring"></div></div><p>swipe me</p></section>
+<section><h2>Tap to unwrap</h2><div class="flip"><button data-t="I’m here on happy days">🌼</button><button data-t="I’m here on heavy days">🌧️</button><button data-t="I’m here for silly days">🤪</button><button data-t="I’m here. Always.">🫂</button></div></section>
+<section><div class="pol tilt" style="width:min(80vw,380px);rotate:-3deg"><img src="p2.jpg" alt="Two friends hugging in the sun"></div><h2>my favourite kind of warm</h2></section>
+<section><h2>A letter for you</h2><button id="op">Break the seal 💌</button><div id="paper"></div><div id="ed" hidden><textarea id="ta" placeholder="Dear Gnapp…" aria-label="Your letter"></textarea><br><br><button id="sv">Save my letter</button><p id="msg" role="status"></p></div><button id="wr">Write the letter ✍️</button></section>
+<section><div class="pol tilt" style="width:min(74vw,340px);rotate:3deg"><img src="p6.jpg" alt="A smiling selfie in a white top"></div><h2>one more smile, saved for you</h2><button id="yay">Ring in 2027 🎆</button></section>
+<section><h2>Send a wish into the sky</h2><button id="wish">Light a lantern 🏮</button><h2 id="wt" role="status" style="color:var(--y)"></h2></section>
+<section id="end"><p id="cd" style="font-size:28px;font-weight:800"></p><h1>Happy<br>New Year<br>2027!</h1><h2>Gnapika, may this year hug you back 💛</h2><p>More selfies, more laughing till it hurts, more of us.</p><button id="again">Celebrate again 🎉</button></section>
+<script>
+// Paste the letter between the backticks
+const LETTER=``;
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+for(let i=0;i<14;i++){let d=document.createElement('i');d.className='l';d.style.cssText=`left:${Math.random()*96}%;animation-duration:${12+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;document.body.append(d)}
+function heart(x,y){for(let i=0;i<3;i++){let h=document.createElement('span');h.className='h';h.textContent=['💛','💖','🩷','✨'][i%4];h.style.cssText=`left:${x-10}px;top:${y-10}px;--x:${Math.random()*160-80}px;--r:${Math.random()*80-40}deg;font-size:${14+Math.random()*18}px`;document.body.append(h);setTimeout(()=>h.remove(),1400)}}
+addEventListener('pointerdown',e=>heart(e.clientX,e.clientY));
+// original music-box tune
+let ac,timer,n=0;const tune=[72,76,79,76,81,79,76,0,74,77,81,77,79,76,72,0,72,76,79,84,83,79,81,0,77,81,79,74,72,0,0,0],bass=[48,53,48,55];
+function tone(m,v,d){let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function play(){if(timer)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();timer=setInterval(()=>{if(tune[n%32])tone(tune[n%32],.14,1.2);if(n%4==0)tone(bass[(n>>3)%4],.1,2);n++},330);$('#mu').textContent='Pause the music'}
+$('#mu').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#mu').textContent='Play the music'}else play()};
+const clips=[['p5.jpg','you + me'],['v1.mp4','caught being cute'],['p1.jpg','sunshine people'],['p3.jpg','pout, attempt one'],['v2.mp4','never just one take'],['p4.jpg','pout, attempt two'],['p2.jpg','safe place'],['v3.mp4','keep this forever'],['p6.jpg','that little smile']];
+const els=clips.map(([s])=>{let v=s.endsWith('mp4'),e=document.createElement(v?'video':'img');e.src=s;if(v){e.muted=e.playsInline=e.loop=true;e.preload='auto'}else e.alt='Memory photo';$('#stage').append(e);return e});
+let k=-1;function next(){if(k>=0){els[k].classList.remove('on');els[k].pause?.()}k=(k+1)%els.length;let e=els[k];e.classList.add('on');if(e.play){e.currentTime=0;e.play().catch(()=>{})}$('#cap').textContent=clips[k][1];setTimeout(next,e.play?4500:3200)}next();
+$('#go').onclick=()=>{play();show(1)};
+for(let i=1;i<7;i++){let d=document.createElement('div');d.className='pol';d.style.transform=`rotateY(${i*60}deg) translateZ(210px)`;d.innerHTML=`<img src="p${i}.jpg" alt="Memory ${i}">`;$('#ring').append(d)}
+let a=0,drag=null;const box=$('#box');box.onpointerdown=e=>drag=e.clientX;addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);addEventListener('pointermove',e=>{if(drag!==null){a+=(e.clientX-drag)*.4;drag=e.clientX}});
+all('.flip button').forEach(b=>{let f=b.textContent;b.onclick=()=>{b.classList.toggle('o');b.textContent=b.classList.contains('o')?b.dataset.t:f}});
+all('.tilt').forEach(c=>{c.onpointermove=e=>{let r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*24}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*24}deg)`};c.onpointerleave=()=>c.style.transform=''});
+$('#op').onclick=()=>{$('#paper').textContent=LETTER||'Dear Gnapp,\n\n(my letter is on its way 💛)';$('#paper').style.display='block';$('#op').style.display='none'};
+const cv=$('#fx'),x=cv.getContext('2d');let P=[];
+function boom(){let X=Math.random()*innerWidth,Y=Math.random()*innerHeight*.6,c=['#ffc43d','#ff5c93','#fff1dc','#8fe3ff'][Math.random()*4|0];for(let i=0;i<60;i++){let t=i/60*6.283,s=1+Math.random()*4;P.push({x:X,y:Y,u:Math.cos(t)*s,v:Math.sin(t)*s,l:70,c})}}
+function party(){for(let i=0;i<6;i++)setTimeout(()=>{boom();heart(Math.random()*innerWidth,innerHeight*.8)},i*350)}
+(function loop(){if(cv.width!=innerWidth||cv.height!=innerHeight){cv.width=innerWidth;cv.height=innerHeight}x.clearRect(0,0,cv.width,cv.height);if(drag===null)a+=.25;$('#ring').style.transform=`translateZ(-210px) rotateY(${a}deg)`;P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.05;x.globalAlpha=p.l/70;x.fillStyle=p.c;x.fillRect(p.x,p.y,4,4)}requestAnimationFrame(loop)})();
+$('#yay').onclick=()=>{show(pages.length-1)};$('#again').onclick=party;
+const wishes=['May you sleep well and worry less','May your brave ideas work out','May you laugh till you cry','May good news find you first','May we take a hundred more selfies'];let w=0;
+$('#wish').onclick=()=>{const l=document.createElement('i');l.className='sky';l.style.left=15+Math.random()*60+'%';document.body.append(l);setTimeout(()=>l.remove(),5000);$('#wt').textContent=wishes[w++%wishes.length]};
+let rang=Date.now()>=new Date(2027,0,1);
+function tick(){const t=Math.ceil((new Date(2027,0,1)-Date.now())/1000);if(t>0)$('#cd').textContent=[t/3600|0,t/60%60|0,t%60].map(v=>String(v).padStart(2,'0')).join(':')+' until 2027';else{$('#cd').textContent='It’s 2027! 🥳';if(!rang){rang=true;show(pages.length-1)}}}
+setInterval(tick,1000);
+const pages=all('section');let at=0;
+function show(i){at=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>{p.classList.toggle('now',j==at);p.classList.toggle('past',j<at)});$('#bk').hidden=!at;$('#nx').hidden=!at||at==pages.length-1;if(at==pages.length-1)party()}
+$('#nx').onclick=()=>show(at+1);$('#bk').onclick=()=>show(at-1);show(0);tick();
+let letter=LETTER,ref=null;
+const paint=()=>{$('#paper').textContent=letter||'Dear Gnapp,\n\n(my letter is on its way 💛)';$('#wr').hidden=!!letter};paint();
+function edit(){$('#ta').value=letter;$('#ed').hidden=false;$('#paper').style.display='none';$('#op').style.display='none';$('#wr').hidden=true}
+$('#wr').onclick=edit;$('#op').parentNode.querySelector('h2').ondblclick=edit;
+$('#sv').onclick=async()=>{const t=$('#ta').value;if(!ref){$('#msg').textContent='Saving isn’t available here. Copy your letter and keep it safe.';return}try{await ref.set({text:t});letter=t;paint();$('#ed').hidden=true;$('#paper').style.display='block'}catch(e){$('#msg').textContent='Not saved. Copy your letter and try again.'}};
+(async()=>{const db=window.claude&&await window.claude.use('db');if(!db)return;ref=db.doc('letter/main');ref.onSnapshot(n=>{if(n.exists){letter=n.data().text;paint()}})})();
+</script></body></html>
